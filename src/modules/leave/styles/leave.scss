@@ -1,0 +1,835 @@
+/**
+ * @file leave.scss
+ * @description Leave module global styles
+ * @author Frontend Team
+ * @created 2024
+ */
+
+// ═══════════════════════════════════════════════════════════════
+// IMPORTS
+// ═══════════════════════════════════════════════════════════════
+
+@import './mixins';
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE MODULE COLORS
+// ═══════════════════════════════════════════════════════════════
+
+$leave-primary: #4f46e5;
+$leave-primary-light: #818cf8;
+$leave-primary-dark: #3730a3;
+
+$leave-success: #10b981;
+$leave-success-light: #34d399;
+$leave-success-dark: #059669;
+
+$leave-warning: #f59e0b;
+$leave-warning-light: #fbbf24;
+$leave-warning-dark: #d97706;
+
+$leave-danger: #ef4444;
+$leave-danger-light: #f87171;
+$leave-danger-dark: #dc2626;
+
+$leave-info: #3b82f6;
+$leave-info-light: #60a5fa;
+$leave-info-dark: #2563eb;
+
+// Leave type colors
+$leave-type-colors: (
+  'annual': $leave-primary,
+  'sick': $leave-danger,
+  'personal': $leave-info,
+  'maternity': $leave-success,
+  'paternity': $leave-success,
+  'unpaid': $leave-warning,
+  'wfh': $leave-primary-light,
+  'other': $leave-info-light
+);
+
+// Status colors
+$leave-status-colors: (
+  'pending': $leave-warning,
+  'approved': $leave-success,
+  'rejected': $leave-danger,
+  'cancelled': #6b7280
+);
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE ANIMATIONS
+// ═══════════════════════════════════════════════════════════════
+
+@keyframes leave-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes leave-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes leave-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes leave-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leave-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes leave-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE UTILITY CLASSES
+// ═══════════════════════════════════════════════════════════════
+
+// Fade animations
+.leave-fade-in {
+  animation: leave-fade-in 0.3s ease;
+}
+
+.leave-slide-up {
+  animation: leave-slide-up 0.3s ease;
+}
+
+.leave-slide-down {
+  animation: leave-slide-down 0.3s ease;
+}
+
+.leave-scale-in {
+  animation: leave-scale-in 0.2s ease;
+}
+
+// Pulse animation for badges
+.leave-pulse {
+  animation: leave-pulse 2s infinite;
+}
+
+// Spinner
+.leave-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: leave-spin 0.8s linear infinite;
+}
+
+// Stagger animation delays (for lists/grids)
+.leave-stagger-1 { animation-delay: 0.05s; }
+.leave-stagger-2 { animation-delay: 0.1s; }
+.leave-stagger-3 { animation-delay: 0.15s; }
+.leave-stagger-4 { animation-delay: 0.2s; }
+.leave-stagger-5 { animation-delay: 0.25s; }
+.leave-stagger-6 { animation-delay: 0.3s; }
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE STATUS BADGES
+// ═══════════════════════════════════════════════════════════════
+
+.leave-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &--pending {
+    background: rgba($leave-warning, 0.12);
+    color: darken($leave-warning, 10%);
+  }
+
+  &--approved {
+    background: rgba($leave-success, 0.12);
+    color: $leave-success;
+  }
+
+  &--rejected {
+    background: rgba($leave-danger, 0.12);
+    color: $leave-danger;
+  }
+
+  &--cancelled {
+    background: rgba(#6b7280, 0.12);
+    color: #6b7280;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE TYPE BADGES
+// ═══════════════════════════════════════════════════════════════
+
+.leave-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &--annual {
+    background: rgba($leave-primary, 0.12);
+    color: $leave-primary;
+  }
+
+  &--sick {
+    background: rgba($leave-danger, 0.12);
+    color: $leave-danger;
+  }
+
+  &--personal {
+    background: rgba($leave-info, 0.12);
+    color: $leave-info;
+  }
+
+  &--wfh {
+    background: rgba($leave-warning, 0.12);
+    color: darken($leave-warning, 10%);
+  }
+
+  &--unpaid {
+    background: rgba(#6b7280, 0.12);
+    color: #6b7280;
+  }
+
+  &--other {
+    background: rgba($leave-info-light, 0.12);
+    color: $leave-info-dark;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE CARD BASE
+// ═══════════════════════════════════════════════════════════════
+
+.leave-card {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-5;
+  transition: all $transition-normal;
+
+  &:hover {
+    border-color: $leave-primary;
+    box-shadow: 0 4px 12px rgba($leave-primary, 0.1);
+  }
+
+  &--clickable {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $shadow-lg;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE AVATAR
+// ═══════════════════════════════════════════════════════════════
+
+.leave-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius;
+  background: linear-gradient(135deg, $leave-primary 0%, $leave-primary-dark 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+
+  &--sm {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE EMPTY STATE
+// ═══════════════════════════════════════════════════════════════
+
+.leave-empty {
+  text-align: center;
+  padding: $spacing-12 $spacing-6;
+
+  &__icon {
+    font-size: 4rem;
+    color: $gray-300;
+    margin-bottom: $spacing-4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $gray-700;
+    margin-bottom: $spacing-2;
+  }
+
+  &__subtitle {
+    font-size: $font-size-sm;
+    color: $gray-500;
+    margin-bottom: $spacing-4;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE LOADING SKELETON
+// ═══════════════════════════════════════════════════════════════
+
+.leave-skeleton {
+  background: linear-gradient(
+    90deg,
+    $gray-100 0%,
+    $gray-200 50%,
+    $gray-100 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+
+  &--text {
+    height: 16px;
+    margin-bottom: 8px;
+  }
+
+  &--title {
+    height: 24px;
+    width: 60%;
+    margin-bottom: 12px;
+  }
+
+  &--avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: $border-radius;
+  }
+
+  &--card {
+    height: 120px;
+    margin-bottom: 16px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE RESPONSIVE UTILITIES
+// ═══════════════════════════════════════════════════════════════
+
+.leave-show-mobile {
+  display: none;
+
+  @include media-breakpoint-down(sm) {
+    display: block;
+  }
+}
+
+.leave-hide-mobile {
+  @include media-breakpoint-down(sm) {
+    display: none !important;
+  }
+}
+
+.leave-show-tablet {
+  display: none;
+
+  @include media-breakpoint-only(md) {
+    display: block;
+  }
+}
+
+.leave-hide-tablet {
+  @include media-breakpoint-only(md) {
+    display: none !important;
+  }
+}
+
+.leave-show-desktop {
+  display: none;
+
+  @include media-breakpoint-up(lg) {
+    display: block;
+  }
+}
+
+.leave-hide-desktop {
+  @include media-breakpoint-up(lg) {
+    display: none !important;
+  }
+}
+
+// Stack on mobile
+.leave-stack-mobile {
+  @include media-breakpoint-down(sm) {
+    flex-direction: column;
+
+    > * {
+      width: 100%;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE PRINT STYLES
+// ═══════════════════════════════════════════════════════════════
+
+@media print {
+  .leave-no-print {
+    display: none !important;
+  }
+
+  .leave-print-break {
+    page-break-after: always;
+  }
+
+  .leave-card {
+    box-shadow: none;
+    border: 1px solid $border-color;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE ACCESSIBILITY
+// ═══════════════════════════════════════════════════════════════
+
+// Focus styles for keyboard navigation
+.leave-focusable {
+  &:focus {
+    outline: 2px solid $leave-primary;
+    outline-offset: 2px;
+  }
+}
+
+// Skip link for accessibility
+.leave-skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: auto;
+    height: auto;
+    padding: 10px 20px;
+    margin: 0;
+    clip: auto;
+    background: $leave-primary;
+    color: white;
+    z-index: 9999;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+}
+
+// High contrast mode
+@media (prefers-contrast: more) {
+  .leave-badge,
+  .leave-card {
+    border-width: 2px;
+  }
+}
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .leave-fade-in,
+  .leave-slide-up,
+  .leave-slide-down,
+  .leave-scale-in,
+  .leave-pulse,
+  .leave-skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE TOOLTIP
+// ═══════════════════════════════════════════════════════════════
+
+.leave-tooltip {
+  position: fixed;
+  z-index: 1070;
+  background: $gray-900;
+  color: $white;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  box-shadow: $shadow-lg;
+  pointer-events: none;
+  max-width: 250px;
+  word-wrap: break-word;
+
+  &__arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: $gray-900;
+    transform: rotate(45deg);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE MODAL BASE
+// ═══════════════════════════════════════════════════════════════
+
+.leave-modal {
+  &-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba($black, 0.5);
+    z-index: $z-modal-backdrop;
+  }
+
+  &-dialog {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: $z-modal;
+    padding: $spacing-4;
+  }
+
+  &-content {
+    background: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-xl;
+    max-width: 500px;
+    width: 100%;
+    animation: leave-scale-in 0.2s ease;
+  }
+
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-4 $spacing-5;
+    border-bottom: 1px solid $border-color;
+  }
+
+  &-title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0;
+  }
+
+  &-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: $gray-500;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+
+    &:hover {
+      color: $gray-700;
+    }
+  }
+
+  &-body {
+    padding: $spacing-5;
+  }
+
+  &-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-3;
+    padding: $spacing-4 $spacing-5;
+    border-top: 1px solid $border-color;
+    background: $gray-50;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE FORM ELEMENTS
+// ═══════════════════════════════════════════════════════════════
+
+.leave-input {
+  width: 100%;
+  padding: $spacing-2 $spacing-4;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $leave-primary;
+    box-shadow: 0 0 0 3px rgba($leave-primary, 0.1);
+  }
+
+  &--error {
+    border-color: $leave-danger;
+
+    &:focus {
+      border-color: $leave-danger;
+      box-shadow: 0 0 0 3px rgba($leave-danger, 0.1);
+    }
+  }
+}
+
+.leave-label {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $gray-700;
+  margin-bottom: $spacing-2;
+
+  &--required {
+    &::after {
+      content: ' *';
+      color: $leave-danger;
+    }
+  }
+}
+
+.leave-select {
+  width: 100%;
+  padding: $spacing-2 $spacing-4;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  background: $white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") right $spacing-2 center no-repeat;
+  background-size: 16px;
+  cursor: pointer;
+  appearance: none;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $leave-primary;
+  }
+}
+
+.leave-textarea {
+  width: 100%;
+  padding: $spacing-3;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  resize: vertical;
+  min-height: 100px;
+  transition: all $transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: $leave-primary;
+    box-shadow: 0 0 0 3px rgba($leave-primary, 0.1);
+  }
+}
+
+// Error message
+.leave-error {
+  font-size: $font-size-xs;
+  color: $leave-danger;
+  margin-top: $spacing-1;
+}
+
+// Helper text
+.leave-helper {
+  font-size: $font-size-xs;
+  color: $gray-500;
+  margin-top: $spacing-1;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE BUTTONS
+// ═══════════════════════════════════════════════════════════════
+
+.leave-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-4;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $leave-primary;
+    border: 1px solid $leave-primary;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: darken($leave-primary, 5%);
+      border-color: darken($leave-primary, 5%);
+    }
+  }
+
+  &--secondary {
+    background: $gray-100;
+    border: 1px solid $border-color;
+    color: $gray-700;
+
+    &:hover:not(:disabled) {
+      background: $gray-200;
+    }
+  }
+
+  &--success {
+    background: $leave-success;
+    border: 1px solid $leave-success;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: darken($leave-success, 5%);
+      border-color: darken($leave-success, 5%);
+    }
+  }
+
+  &--danger {
+    background: $white;
+    border: 1px solid $leave-danger;
+    color: $leave-danger;
+
+    &:hover:not(:disabled) {
+      background: rgba($leave-danger, 0.05);
+    }
+  }
+
+  &--sm {
+    padding: $spacing-1 $spacing-3;
+    font-size: $font-size-xs;
+  }
+
+  &--lg {
+    padding: $spacing-3 $spacing-6;
+    font-size: $font-size-base;
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--icon {
+    padding: $spacing-2;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEAVE ICONS
+// ═══════════════════════════════════════════════════════════════
+
+.leave-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+
+  &--sm {
+    font-size: 14px;
+  }
+
+  &--lg {
+    font-size: 20px;
+  }
+
+  &--xl {
+    font-size: 24px;
+  }
+
+  &--primary {
+    color: $leave-primary;
+  }
+
+  &--success {
+    color: $leave-success;
+  }
+
+  &--warning {
+    color: $leave-warning;
+  }
+
+  &--danger {
+    color: $leave-danger;
+  }
+}

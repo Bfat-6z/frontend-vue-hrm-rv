@@ -1,0 +1,1445 @@
+/**
+ * @file _mixins.scss
+ * @description Centralized SCSS mixins for HRM System
+ *              Import only this file in component styles
+ * @author Senior Frontend Engineer
+ * @created 2024
+ */
+
+// ═══════════════════════════════════════════════════════════════
+// BOOTSTRAP IMPORTS (Import once - Centralized)
+// ═══════════════════════════════════════════════════════════════
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+
+// ═══════════════════════════════════════════════════════════════
+// APP VARIABLES
+// ═══════════════════════════════════════════════════════════════
+
+@import '@/assets/styles/variables';
+
+// ═══════════════════════════════════════════════════════════════
+// NEW SIDEBAR DESIGN VARIABLES
+// ═══════════════════════════════════════════════════════════════
+
+// Sidebar colors
+$sidebar-bg: #111827 !default; // Dark blue-gray
+$sidebar-item-height: 48px !default;
+$sidebar-radius: 12px !default;
+$sidebar-item-padding-x: 16px !default;
+$sidebar-item-padding-y: 12px !default;
+
+// Active state
+$sidebar-active-bg: #0ea5e9 !default;
+$sidebar-active-color: #ffffff !default;
+$sidebar-active-border-radius: 12px !default;
+
+// Inactive state
+$sidebar-inactive-color: #94a3b8 !default;
+$sidebar-inactive-bg: transparent !default;
+$sidebar-hover-bg: rgba(255, 255, 255, 0.08) !default;
+$sidebar-hover-color: #e2e8f0 !default;
+
+// Header
+$sidebar-header-height: 72px !default;
+$sidebar-header-padding: 20px !default;
+
+// Footer
+$sidebar-footer-height: 72px !default;
+$sidebar-footer-padding: 16px !default;
+$sidebar-footer-bg: rgba(255, 255, 255, 0.04) !default;
+
+// Logo
+$logo-size: 40px !default;
+$logo-border-radius: 12px !default;
+
+// Avatar
+$avatar-size: 40px !default;
+$avatar-font-size: 18px !default;
+
+// Badge
+$badge-padding-x: 10px !default;
+$badge-padding-y: 4px !default;
+$badge-border-radius: 20px !default;
+$badge-font-size: 11px !default;
+
+// ═══════════════════════════════════════════════════════════════
+// TRANSITION MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin transition-all {
+  transition: all 0.2s ease-in-out;
+}
+
+@mixin transition-fast {
+  transition: all 0.15s ease-in-out;
+}
+
+@mixin transition-slow {
+  transition: all 0.3s ease-in-out;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CARD MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin card-shadow {
+  box-shadow: $shadow-sm;
+  border: 1px solid $border-color;
+}
+
+@mixin card-hover {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}
+
+@mixin card-base {
+  @include card-shadow;
+  border: none;
+  border-radius: $border-radius-lg;
+  @include transition-all;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CARD HEADER STYLING (Unified)
+// ═══════════════════════════════════════════════════════════════
+
+@mixin card-header-styling {
+  background: $gray-50;
+  border-bottom: 1px solid $border-color;
+  padding: $spacing-4;
+  border-radius: $border-radius-lg $border-radius-lg 0 0;
+
+  h6 {
+    font-size: 14px;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0;
+  }
+
+  h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: $gray-900;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    color: $gray-600;
+    font-size: 13px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FILTER SECTION STYLING (Unified)
+// ═══════════════════════════════════════════════════════════════
+
+@mixin filter-section-styling {
+  background: $gray-50;
+  padding: $spacing-4;
+  border-radius: $border-radius-lg;
+  border: 1px solid $border-color;
+
+  @include media-breakpoint-down(sm) {
+    padding: $spacing-3;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FLEX MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RESPONSIVE BREAKPOINTS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint ==xs {
+    @media (max-width: 575.98px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==sm {
+    @media (max-width: 767.98px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==md {
+    @media (max-width: 991.98px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==desktop {
+    @media (max-width: 1023.98px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==lg {
+    @media (max-width: 1199.98px) {
+      @content;
+    }
+  }
+
+  @else if $breakpoint ==xl {
+    @media (max-width: 1399.98px) {
+      @content;
+    }
+  }
+}
+
+// Mixin for desktop and above
+@mixin media-desktop-up {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// Mixin for below desktop (mobile/tablet)
+@mixin media-desktop-down {
+  @media (max-width: #{$breakpoint-desktop - 0.02px}) {
+    @content;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TYPOGRAPHY MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-ellipsis($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin text-gradient {
+  background: linear-gradient(135deg, $primary, $primary-light);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AVATAR MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin avatar-base($size: 40px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BUTTON MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin button-gradient($color) {
+  background: linear-gradient(135deg, $color 0%, darken($color, 10%) 100%);
+  border: none;
+
+  &:hover {
+    background: linear-gradient(135deg, darken($color, 5%) 0%, darken($color, 15%) 100%);
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FORM MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin form-focus {
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.15);
+  }
+}
+
+@mixin input-base {
+  border-radius: $border-radius;
+  border: 1px solid $border-color;
+  padding: $spacing-2 $spacing-4;
+  @include transition-all;
+  @include form-focus;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TABLE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin table-base {
+  --bs-table-bg: transparent;
+  border-color: transparent;
+
+  thead th {
+    background: $gray-50;
+    font-weight: $font-weight-semibold;
+    color: $gray-700;
+    text-transform: uppercase;
+    font-size: $font-size-xs;
+    letter-spacing: 0.05em;
+    padding: $spacing-4;
+    border-bottom: 2px solid $border-color;
+  }
+
+  tbody td {
+    padding: $spacing-4;
+    vertical-align: middle;
+    color: $gray-700;
+    border-bottom: 1px solid $gray-100;
+  }
+
+  tbody tr {
+    @include transition-all;
+
+    &:hover {
+      background: $bg-hover;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BADGE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin badge-status($status, $color) {
+  &.#{$status} {
+    background: rgba($color, 0.1);
+    color: $color;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// KPI CARD MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin kpi-icon-base($size: 48px) {
+  width: $size;
+  height: $size;
+  border-radius: $border-radius;
+  @include flex-center;
+  font-size: $font-size-xl;
+}
+
+@mixin kpi-card-base {
+  @include card-shadow;
+  padding: $spacing-5;
+  border-radius: $border-radius-lg;
+  background: $white;
+  @include transition-all;
+  @include card-hover;
+}
+
+@mixin kpi-colors {
+  &.primary {
+    background: rgba($primary, 0.1);
+    color: $primary;
+  }
+
+  &.success {
+    background: rgba($success, 0.1);
+    color: $success;
+  }
+
+  &.warning {
+    background: rgba($warning, 0.1);
+    color: $warning;
+  }
+
+  &.danger {
+    background: rgba($danger, 0.1);
+    color: $danger;
+  }
+
+  &.info {
+    background: rgba($info, 0.1);
+    color: $info;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CHART CONTAINER MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin chart-container {
+  position: relative;
+  padding: $spacing-4;
+  background: $white;
+  border-radius: $border-radius-lg;
+  @include card-shadow;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EMPTY STATE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin empty-state {
+  text-align: center;
+  padding: $spacing-12 $spacing-6;
+
+  i {
+    font-size: $font-size-4xl;
+    color: $gray-300;
+    margin-bottom: $spacing-4;
+  }
+
+  h4 {
+    color: $gray-700;
+    margin-bottom: $spacing-2;
+  }
+
+  p {
+    color: $gray-500;
+    max-width: 400px;
+    margin: 0 auto $spacing-6;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOADING MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin loading-spinner($size: 3rem) {
+  @include flex-center;
+  min-height: 200px;
+
+  .spinner-border {
+    width: $size;
+    height: $size;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ANIMATION MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@mixin slide-in($direction: left) {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+@mixin pulse {
+  animation: pulse 2s infinite;
+}
+
+// Keyframes
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HOVER EFFECTS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin hover-lift {
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin hover-scale {
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+@mixin hover-underline {
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODAL MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin modal-base {
+  border: none;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-xl;
+}
+
+@mixin modal-responsive {
+  @include respond-to(sm) {
+    max-width: 100%;
+    margin: 0;
+    height: 100vh;
+
+    &-content {
+      border-radius: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DROPDOWN MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin dropdown-mobile {
+  @include respond-to(sm) {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: $border-radius-lg $border-radius-lg 0 0 !important;
+    transform: translateY(100%) !important;
+    animation: slideUp 0.3s ease forwards;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRESS MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin progress-responsive {
+  @include respond-to(sm) {
+    height: 6px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PAGINATION MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin pagination-responsive {
+  @include respond-to(sm) {
+    .page-link {
+      padding: $spacing-1 $spacing-2;
+      font-size: $font-size-xs;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BADGE RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin badge-responsive {
+  @include respond-to(sm) {
+    font-size: 0.7rem;
+    padding: 0.25em 0.5em;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AVATAR RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin avatar-responsive {
+  @include respond-to(sm) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// BUTTON RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin button-responsive {
+  @include respond-to(sm) {
+    padding: $spacing-1 $spacing-3;
+    font-size: $font-size-sm;
+  }
+}
+
+@mixin button-sm-responsive {
+  @include respond-to(sm) {
+    padding: $spacing-1 $spacing-2;
+    font-size: $font-size-xs;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FORM RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin form-control-responsive {
+  @include respond-to(sm) {
+    font-size: $font-size-sm;
+    padding: $spacing-2 $spacing-3;
+  }
+}
+
+@mixin form-label-responsive {
+  @include respond-to(sm) {
+    font-size: $font-size-sm;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TABLE RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin table-responsive {
+  @include respond-to(sm) {
+    font-size: $font-size-sm;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CARD RESPONSIVE MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin card-responsive {
+  @include respond-to(sm) {
+    margin-bottom: $spacing-3;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// PRINT STYLES MIXIN
+// ═══════════════════════════════════════════════════════════════
+
+@mixin print-styles {
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    .card {
+      box-shadow: none;
+      border: 1px solid $border-color;
+    }
+
+    .btn {
+      border: 1px solid $border-color;
+      box-shadow: none;
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NEW SIDEBAR MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin sidebar-base {
+  background: $sidebar-bg;
+  width: $sidebar-width;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@mixin sidebar-header {
+  height: $sidebar-header-height;
+  padding: $sidebar-header-padding;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+@mixin sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@mixin sidebar-logo-icon {
+  width: $logo-size;
+  height: $logo-size;
+  border-radius: $logo-border-radius;
+  background: linear-gradient(135deg, #34b3f1 0%, #3b82f6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+}
+
+@mixin sidebar-logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+@mixin sidebar-collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $sidebar-inactive-color;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+  }
+}
+
+@mixin sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+
+  // Custom scrollbar - better visibility
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  // Firefox scrollbar
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@mixin sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  height: $sidebar-item-height;
+  padding: $sidebar-item-padding-y $sidebar-item-padding-x;
+  margin-bottom: 4px;
+  border-radius: $sidebar-active-border-radius;
+  color: $sidebar-inactive-color;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  gap: 12px;
+  cursor: pointer;
+
+  i {
+    font-size: 18px;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: $sidebar-hover-bg;
+    color: $sidebar-hover-color;
+  }
+}
+
+@mixin sidebar-nav-item-active {
+  background: $sidebar-active-bg;
+  color: $sidebar-active-color;
+  font-weight: 600;
+
+  &:hover {
+    background: darken($sidebar-active-bg, 5%);
+    color: $sidebar-active-color;
+    transform: translateX(2px);
+  }
+}
+
+@mixin sidebar-footer {
+  height: $sidebar-footer-height;
+  padding: $sidebar-footer-padding;
+  background: $sidebar-footer-bg;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+@mixin sidebar-user-avatar {
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: $avatar-font-size;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+@mixin sidebar-user-info {
+  flex: 1;
+  min-width: 0;
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-role {
+    font-size: 11px;
+    color: $sidebar-inactive-color;
+  }
+}
+
+@mixin sidebar-logout-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $sidebar-inactive-color;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  i {
+    font-size: 18px;
+  }
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+  }
+}
+
+@mixin role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $badge-padding-y $badge-padding-x;
+  background: rgba(239, 68, 68, 0.15);
+  border-radius: $badge-border-radius;
+  font-size: $badge-font-size;
+  font-weight: 500;
+  color: #f87171;
+}
+
+@mixin sidebar-responsive {
+  @include respond-to(lg) {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+}
+
+@mixin sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD VARIABLES
+// ═══════════════════════════════════════════════════════════════
+
+// Dashboard colors
+$dash-primary: #0ea5e9 !default;
+$dash-success: #22c55e !default;
+$dash-warning: #f59e0b !default;
+$dash-info: #3b82f6 !default;
+$dash-danger: #ef4444 !default;
+$dash-purple: #8b5cf6 !default;
+
+// Dashboard sizing
+$dash-stat-card-padding-mobile: 1rem !default;
+$dash-stat-card-padding-tablet: 1.125rem !default;
+$dash-stat-card-padding-desktop: 1.25rem !default;
+$dash-stat-value-size-mobile: 1.375rem !default;
+$dash-stat-value-size-tablet: 1.5rem !default;
+$dash-stat-value-size-desktop: 1.75rem !default;
+
+// Dashboard animation
+$dash-animation-duration: 0.4s !default;
+$dash-animation-ease: cubic-bezier(0.4, 0, 0.2, 1) !default;
+$dash-stagger-delay: 0.08s !default;
+
+// Dashboard radius
+$dash-card-radius: 12px !default;
+$dash-icon-radius: 10px !default;
+$dash-avatar-radius: 8px !default;
+
+// Chart colors palette
+$chart-colors: (
+  'primary': $dash-primary,
+  'success': $dash-success,
+  'warning': $dash-warning,
+  'info': $dash-info,
+  'danger': $dash-danger,
+  'purple': $dash-purple) !default;
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD ANIMATIONS
+// ═══════════════════════════════════════════════════════════════
+
+// 🚀 Slide Up - Main animation for cards (staggered 0.05s - 0.2s)
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px
+    );
+}
+
+100% {
+  opacity: 1;
+  transform: translateY(0);
+}
+}
+
+// ✨ Fade In - For elements after slide up (0.35s - 0.4s)
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+// 📊 Scale In - For charts
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 🔥 Shimmer - Loading skeleton
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+// 🔢 Count Up Pulse
+@keyframes countPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// 💫 Glow Pulse - Hover effect
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba($dash-primary, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 20px 5px rgba($dash-primary, 0.15);
+  }
+}
+
+// ↗️ Bounce Up - For trend icons
+@keyframes bounceUp {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+// 📝 Slide In Right - Activity items
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// 📝 Slide Out Left
+@keyframes slideOutLeft {
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+// 🎭 Stagger Delays (auto-generate 12 classes)
+@for $i from 1 through 12 {
+  .stagger-#{$i} {
+    animation-delay: #{$i * $dash-stagger-delay};
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD MIXINS
+// ═══════════════════════════════════════════════════════════════
+
+@mixin dash-card-base {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: $dash-card-radius;
+  padding: $dash-stat-card-padding-mobile;
+
+  @include respond-to(sm) {
+    padding: $dash-stat-card-padding-tablet;
+  }
+
+  @include respond-to(lg) {
+    padding: $dash-stat-card-padding-desktop;
+  }
+}
+
+@mixin dash-stat-card {
+  @include dash-card-base;
+  display: flex;
+  gap: 0.875rem;
+  @include transition-all;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+@mixin dash-stat-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: $dash-icon-radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+
+  @include respond-to(sm) {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@mixin dash-stat-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+
+  @include respond-to(sm) {
+    width: 26px;
+    height: 26px;
+  }
+
+  svg,
+  i {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@mixin dash-stat-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@mixin dash-stat-label {
+  font-size: 0.6875rem;
+  color: $gray-500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+
+  @include respond-to(sm) {
+    font-size: 0.75rem;
+  }
+}
+
+@mixin dash-stat-value {
+  font-size: $dash-stat-value-size-mobile;
+  font-weight: 700;
+  color: $gray-900;
+  line-height: 1.2;
+  display: block;
+  margin-bottom: 0.25rem;
+
+  @include respond-to(md) {
+    font-size: $dash-stat-value-size-tablet;
+  }
+
+  @include respond-to(lg) {
+    font-size: $dash-stat-value-size-desktop;
+  }
+
+  &.counting {
+    animation: countPulse 0.3s ease;
+  }
+}
+
+@mixin dash-stat-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 0.125rem 0.5rem;
+  border-radius: 20px;
+  width: fit-content;
+
+  @include respond-to(sm) {
+    font-size: 0.75rem;
+    padding: 0.1875rem 0.625rem;
+  }
+
+  .trend-icon {
+    transition: transform 0.3s ease;
+  }
+
+  &.trend-positive {
+    color: $dash-success;
+    background: rgba($dash-success, 0.1);
+
+    .trend-icon {
+      animation: bounceUp 0.5s ease;
+    }
+  }
+
+  &.trend-negative {
+    color: $dash-danger;
+    background: rgba($dash-danger, 0.1);
+  }
+
+  &.trend-neutral {
+    color: $gray-500;
+    background: $gray-100;
+  }
+}
+
+@mixin dash-chart-container {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: $dash-card-radius;
+  padding: 1.5rem;
+  min-height: 300px;
+}
+
+@mixin dash-activity-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: $dash-avatar-radius;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  @include respond-to(sm) {
+    padding: 0.75rem;
+  }
+
+  &:hover {
+    background: $gray-50;
+    transform: translateX(4px);
+  }
+}
+
+@mixin dash-activity-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: $dash-avatar-radius;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-700;
+  flex-shrink: 0;
+
+  @include respond-to(sm) {
+    width: 40px;
+    height: 40px;
+    font-size: 0.8125rem;
+  }
+}
+
+@mixin dash-activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+@mixin dash-skeleton {
+  background: linear-gradient(90deg,
+      $gray-100 0%,
+      $gray-200 50%,
+      $gray-100 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+// Animation classes
+.animate-fade-in-up {
+  animation: slideUp $dash-animation-duration $dash-animation-ease forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scaleIn $dash-animation-duration $dash-animation-ease forwards;
+  opacity: 0;
+}
+
+// Hover effects
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 24px rgba($dash-primary, 0.2);
+  }
+}
+
+// Transition group animations
+.activity-list-enter-active {
+  animation: slideInRight 0.4s ease forwards;
+  animation-delay: var(--delay);
+}
+
+.activity-list-leave-active {
+  animation: slideOutLeft 0.3s ease forwards;
+}
+
+// Dashboard section helpers
+@mixin dash-section-margin {
+  margin-bottom: 2rem;
+}
+
+@mixin dash-grid-stats {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@mixin dash-grid-charts {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include respond-to(sm) {
+    gap: 1rem;
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@mixin dash-grid-activities {
+  display: grid;
+  gap: 1rem;
+
+  @include respond-to(lg) {
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@mixin dash-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  @include respond-to(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @include respond-to(lg) {
+    margin-bottom: 2rem;
+  }
+}
+
+@mixin dash-page-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: $gray-900;
+
+  @include respond-to(sm) {
+    font-size: 1.5rem;
+  }
+
+  @include respond-to(md) {
+    font-size: 1.625rem;
+  }
+
+  @include respond-to(lg) {
+    font-size: 1.75rem;
+  }
+
+  @include respond-to(xl) {
+    font-size: 2rem;
+  }
+}
+
+@mixin dash-date-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $gray-500;
+  font-size: 0.8125rem;
+
+  @include respond-to(sm) {
+    font-size: 0.875rem;
+  }
+}

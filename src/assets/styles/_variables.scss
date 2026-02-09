@@ -1,0 +1,229 @@
+/**
+ * @file _variables.scss
+ * @description SCSS variables for HRM System - Design System
+ * @author Senior Frontend Engineer
+ * @created 2024
+ */
+
+// Color Palette - Primary
+$primary: #4f46e5;
+$primary-light: #818cf8;
+$primary-dark: #3730a3;
+$primary-hover: #4338ca;
+
+// Color Palette - Secondary
+$secondary: #64748b;
+$secondary-light: #94a3b8;
+$secondary-dark: #475569;
+
+// Color Palette - Success
+$success: #10b981;
+$success-light: #34d399;
+$success-dark: #059669;
+
+// Color Palette - Warning
+$warning: #f59e0b;
+$warning-light: #fbbf24;
+$warning-dark: #d97706;
+
+// Color Palette - Danger
+$danger: #ef4444;
+$danger-light: #f87171;
+$danger-dark: #dc2626;
+
+// Color Palette - Info
+$info: #3b82f6;
+$info-light: #60a5fa;
+$info-dark: #2563eb;
+
+// Neutral Colors
+$white: #ffffff;
+$gray-50: #f8fafc;
+$gray-100: #f1f5f9;
+$gray-200: #e2e8f0;
+$gray-300: #cbd5e1;
+$gray-400: #94a3b8;
+$gray-500: #64748b;
+$gray-600: #475569;
+$gray-700: #334155;
+$gray-800: #1e293b;
+$gray-900: #0f172a;
+$black: #000000;
+
+// Background Colors
+$bg-body: #f1f5f9;
+$bg-card: $white;
+$bg-sidebar: #1e293b;
+$bg-header: $white;
+$bg-hover: $gray-100;
+
+// Border Colors
+$border-color: $gray-200;
+$border-radius-sm: 0.25rem;
+$border-radius: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 1rem;
+$border-radius-pill: 50rem;
+
+// Typography
+$font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+$font-size-4xl: 2.25rem;
+
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.25;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.625;
+
+// Spacing
+$spacing-0: 0;
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+$spacing-20: 5rem;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+// Layout
+$sidebar-width: 280px;
+$sidebar-collapsed-width: 80px;
+$sidebar-footer-height: 70px;
+$sidebar-footer-padding: $spacing-4;
+$sidebar-footer-bg: rgba(0, 0, 0, 0.1);
+$avatar-size: 40px;
+$avatar-font-size: $font-size-sm;
+$header-height: 70px;
+$content-padding: $spacing-6;
+$container-max-width: 1400px;
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-normal: 250ms ease;
+$transition-slow: 350ms ease;
+
+// Z-index
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-desktop: 1024px; // Custom breakpoint for desktop layout
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card-shadow {
+  box-shadow: $shadow;
+  border-radius: $border-radius-lg;
+  background: $bg-card;
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin transition-all {
+  transition: all $transition-normal;
+}
+
+@mixin gradient-primary {
+  background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+}
+
+@mixin gradient-success {
+  background: linear-gradient(135deg, $success 0%, $success-dark 100%);
+}
+
+@mixin gradient-warning {
+  background: linear-gradient(135deg, $warning 0%, $warning-dark 100%);
+}
+
+@mixin gradient-danger {
+  background: linear-gradient(135deg, $danger 0%, $danger-dark 100%);
+}
+
+@mixin gradient-info {
+  background: linear-gradient(135deg, $info 0%, $info-dark 100%);
+}
+
+// Status Colors Map
+$status-colors: (
+  'active': $success,
+  'inactive': $danger,
+  'pending': $warning,
+  'draft': $secondary,
+  'approved': $success,
+  'rejected': $danger,
+  'on_leave': $info,
+  'probation': $warning
+);
+
+// Leave Type Colors
+$leave-type-colors: (
+  'annual': $primary,
+  'sick': $danger,
+  'personal': $info,
+  'maternity': $success,
+  'paternity': $success,
+  'bereavement': $secondary,
+  'unpaid': $warning,
+  'compensatory': $primary,
+  'wfh': $primary-light
+);
+
+// Theme Colors Map (for Bootstrap-compatible color functions)
+$theme-colors: (
+  'primary': $primary,
+  'secondary': $secondary,
+  'success': $success,
+  'warning': $warning,
+  'danger': $danger,
+  'info': $info
+);
+
